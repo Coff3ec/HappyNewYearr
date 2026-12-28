@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy New Year 2027 - Lune Wetherby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hiasan melayang ringan biar nggak sepi -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true">
+    <svg class="amb-star s1" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"></path>
+    </svg>
+    <svg class="amb-star s2" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"></path>
+    </svg>
+    <svg class="amb-star s3" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"></path>
+    </svg>
+    <svg class="amb-star s4" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"></path>
+    </svg>
+    <span class="amb-dot d1"></span>
+    <span class="amb-dot d2"></span>
+    <span class="amb-dot d3"></span>
+    <span class="amb-dot d4"></span>
+    <span class="amb-ring r1"></span>
+    <span class="amb-ring r2"></span>
+  </div>
+
+  <!-- Indikator 6 slide -->
+  <div id="progress-dots" class="progress-dots" aria-hidden="true">
+    <span class="dot is-active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <!-- Tombol musik vinyl mini -->
+  <button id="audio-btn" class="audio-vinyl-btn" type="button" aria-label="Putar atau matikan musik">
+    <span class="vinyl-mini">
+      <span class="vinyl-center"></span>
+    </span>
+    <span class="audio-slash" aria-hidden="true"></span>
+  </button>
+
+  <!-- Toast notifikasi kecil -->
+  <div id="board-toast" class="board-toast" role="status" aria-live="polite"></div>
+
+  <!-- SLIDE 1: COVER -->
+  <section id="slide-1" class="slide active" aria-label="Pembukaan">
+    <div class="slide-inner">
+      <div class="paper-card cover-card">
+        <div class="washi-tape tape-butter" aria-hidden="true"></div>
+
+        <svg class="sticker-float top-right" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z"></path>
+        </svg>
+
+        <span class="date-pill">01 . 01 . 2027</span>
+
+        <h1 class="cover-title">
+          Happy New Year<br>
+          <span class="year-badge">2027</span>
+        </h1>
+
+        
+
+        <input id="visitor-name" class="soft-input" type="text" maxlength="24" placeholder="Nama kamu (opsional)" autocomplete="off">
+
+        <button id="open-btn" class="btn-butter" type="button">Buka</button>
+
+        <p class="tiny-from">From: <span class="sender-text">Lune Wetherby</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: TIKET 2026 -> 2027 -->
+  <section id="slide-2" class="slide" aria-label="Tiket Masuk 2027">
+    <div class="slide-inner center-col">
+      <span class="section-kicker">TICKET</span>
+
+      <div id="ticket-card" class="ticket-card" role="button" tabindex="0" aria-label="Tap tiket untuk validasi">
+        <div class="ticket-main">
+          <div class="ticket-head">
+            <span class="ticket-tag">BOARDING PASS</span>
+            <span class="ticket-gate">2027-A</span>
+          </div>
+
+          <div class="ticket-route">
+            <span class="route-num">2026</span>
+            <div class="route-track" aria-hidden="true">
+              <span class="route-dash"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="M13 6l6 6-6 6"></path>
+              </svg>
+            </div>
+            <span class="route-num is-new">2027</span>
+          </div>
+
+          <div class="ticket-info">
+            <div class="ticket-col">
+              <span class="tiny-label">NAMA</span>
+              <span id="ticket-name" class="tiny-value">Kamu</span>
+            </div>
+            <div class="ticket-col is-right">
+              <span class="tiny-label">STATUS</span>
+              <span id="ticket-status" class="tiny-value">Siap dicap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-perf" aria-hidden="true">
+          <span class="perf-notch left"></span>
+          <span class="perf-line"></span>
+          <span class="perf-notch right"></span>
+        </div>
+
+        <div class="ticket-stub">
+          <span id="ticket-hint" class="stub-hint">Tap tiketnya</span>
+          <span id="ticket-stamp" class="ticket-stamp">READY</span>
+        </div>
+      </div>
+
+      <button id="to-slide-3-btn" class="btn-soft next-btn is-hidden" type="button">
+        <span>Lanjut</span>
+        <svg class="arrow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: LANGIT KEMBANG API -->
+  <section id="slide-3" class="slide slide-fw" aria-label="Kembang Api 2027">
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="fw-ui">
+      <div class="fw-caption">
+        <span class="night-pill">01 . 01 . 2027</span>
+        <h2 class="fw-title">Happy New Year 2027!</h2>
+        <p class="fw-sub">Tap layar di mana aja.</p>
+      </div>
+
+      <button id="to-slide-4-btn" class="btn-butter btn-compact fw-next" type="button">
+        <span>Lanjut</span>
+        <svg class="arrow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: LENTERA HARAPAN -->
+  <section id="slide-4" class="slide slide-lantern" aria-label="Lentera Harapan">
+    <div id="lantern-fly-layer" class="lantern-fly-layer" aria-hidden="true">
+      <div class="amb-lantern amb-1"></div>
+      <div class="amb-lantern amb-2"></div>
+      <div class="amb-lantern amb-3"></div>
+    </div>
+
+    <div class="slide-inner lantern-wrap">
+      <div class="paper-card lantern-card">
+        <div class="washi-tape tape-butter" aria-hidden="true"></div>
+
+        <h2 class="lantern-title">Tulis 1 harapan</h2>
+
+        <div class="chip-row">
+          <button type="button" class="wish-chip" data-wish="Lebih tenang">Lebih tenang</button>
+          <button type="button" class="wish-chip" data-wish="Kabar baik">Kabar baik</button>
+          <button type="button" class="wish-chip" data-wish="Cukup tidur">Cukup tidur</button>
+        </div>
+
+        <input id="lantern-input" class="soft-input" type="text" maxlength="40" placeholder="Atau ketik di sini..." autocomplete="off">
+
+        <button id="lantern-fly-btn" class="btn-butter" type="button">Terbangkan</button>
+
+        <p id="lantern-status" class="lantern-note">Cuma muncul di layarmu.</p>
+
+        <button id="to-slide-5-btn" class="btn-text-next" type="button">
+          <span>Lanjut</span>
+          <svg class="arrow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: SURAT SINGKAT -->
+  <section id="slide-5" class="slide" aria-label="Pesan Tahun Baru">
+    <div class="slide-inner center-col">
+      <div class="paper-card letter-card">
+        <div class="washi-tape tape-sage" aria-hidden="true"></div>
+
+        <div class="letter-top">
+          <span>CATATAN</span>
+          <span>01.01.2027</span>
+        </div>
+
+        <h2 class="letter-greet">Buat <span id="letter-name">kamu</span>,</h2>
+        <p class="letter-body">
+          Makasih ya sudah menjadi bagian dari cerita di tahun 2026. Terima kasih untuk setiap tawa, obrolan, perhatian, dan hal-hal kecil yang mungkin sederhana.
+        </p>
+        <p class="letter-body">
+          Semoga di tahun 2027 ini, kita semua diberi banyak kebahagiaan, kesehatan, dan hal-hal baik. Semoga apa pun yang sedang kita usahakan bisa menemukan jalannya, dan semoga hari-hari ke depan jauh lebih menyenangkan.
+        </p>
+        <p class="letter-body">
+          Jangan lupa bahagia, jaga kesehatan, dan tetap jadi diri sendiri. Senang rasanya pernah dan masih bisa berbagi cerita dengan kalian. Here's to another year of beautiful memories!
+        </p>
+        <p class="letter-sign">— <span class="sender-text">Lune Wetherby</span></p>
+      </div>
+
+      <button id="to-slide-6-btn" class="btn-soft next-btn" type="button">
+        <span>Lanjut</span>
+        <svg class="arrow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- SLIDE 6: PENUTUP & KALENDER MINI -->
+  <section id="slide-6" class="slide" aria-label="Penutup">
+    <div class="slide-inner center-col">
+      <div class="paper-card end-card">
+        <div class="washi-tape tape-butter" aria-hidden="true"></div>
+
+        <button id="cal-flip-btn" class="cal-btn" type="button" aria-label="Balik tanggal kalender">
+          <span id="cal-page" class="cal-mini">
+            <span class="cal-top">
+              <span class="cal-ring left"></span>
+              <span class="cal-ring right"></span>
+              <span id="cal-month">DES 2026</span>
+            </span>
+            <span id="cal-day" class="cal-day">31</span>
+          </span>
+          <span id="cal-hint" class="cal-hint">Tap buat balik</span>
+        </button>
+
+        <h2 class="end-title">See you in 2027.</h2>
+      
+        <p class="tiny-from">From: <span class="sender-text">Lune Wetherby</span></p>
+
+        <button id="replay-btn" class="btn-butter replay-btn" type="button">
+          <svg class="replay-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Putar Ulang</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Player YouTube 1x1 transparan (jangan pakai display: none) -->
+  <div class="yt-holder" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
